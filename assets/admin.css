@@ -1,0 +1,214 @@
+#via-panel {
+	--via-border: #dcdcde;
+	--via-accent: var(--wp-admin-theme-color, #2271b1);
+	--via-muted: #50575e;
+	--via-control-height: 36px;
+	container-type: inline-size;
+	padding: 6px 0 2px;
+}
+
+#via-panel [hidden] {
+	display: none !important;
+}
+
+#via-panel :is(.via-intro, .via-head, .via-file, .via-fields, .via-footer) {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+#via-panel .via-intro p {
+	flex: 1 1 260px;
+	margin: 0;
+	color: var(--via-muted);
+	line-height: 1.8;
+}
+
+#via-panel .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-height: var(--via-control-height);
+	line-height: 1.5;
+	margin: 0;
+}
+
+#via-panel .dashicons {
+	font-size: 18px;
+	line-height: 1;
+	width: 18px;
+	height: 18px;
+}
+
+.via-card {
+	margin-top: 16px;
+	border: 1px solid var(--via-border);
+	border-radius: 6px;
+	background: #fff;
+}
+
+.via-head, .via-footer {
+	padding: 12px 16px;
+}
+
+.via-head {
+	border-bottom: 1px solid var(--via-border);
+}
+
+.via-head .dashicons {
+	color: var(--via-accent);
+}
+
+.via-file {
+	min-width: 0;
+}
+
+.via-name {
+	overflow-wrap: anywhere;
+}
+
+.via-size {
+	color: var(--via-muted);
+	font-variant-numeric: tabular-nums;
+	font-size: 12px;
+}
+
+#via-panel .via-replace {
+	margin-inline-start: auto;
+}
+
+#via-panel .via-fields {
+	padding: 16px;
+	align-items: flex-end;
+	gap: 12px 20px;
+}
+
+.via-fields label, .via-fields fieldset {
+	display: grid;
+	gap: 5px;
+	min-width: 0;
+	margin: 0;
+	color: #1d2327;
+	font-weight: 500;
+}
+
+.via-fields legend {
+	padding: 0;
+	margin-bottom: 5px;
+}
+
+.via-alignment, .via-width-group {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+#via-panel .via-alignment button {
+	width: 36px;
+	color: var(--via-muted);
+	border-color: var(--via-border);
+	background: #fff;
+}
+
+#via-panel .via-alignment button:is([aria-pressed="true"], :hover) {
+	border-color: var(--via-accent);
+	color: var(--via-accent);
+	background: #f0f6fc;
+}
+
+#via-panel :is(select, input) {
+	margin: 0;
+	min-height: var(--via-control-height);
+	line-height: 1.5;
+	font-weight: 400;
+}
+
+#via-panel input[inputmode="numeric"] {
+	width: 84px;
+}
+
+.via-preview {
+	padding: 0 16px 14px;
+}
+
+.via-preview summary {
+	cursor: pointer;
+	color: var(--via-accent);
+	width: fit-content;
+}
+
+.via-stage {
+	margin-top: 10px;
+	padding-block: 10px;
+	background: #f6f7f7;
+	outline: 1px dashed #c3c4c7;
+}
+
+.via-stage video {
+	display: block;
+	max-width: 100%;
+	box-sizing: border-box;
+	background: #000;
+}
+
+.via-stage .via-error {
+	margin: 8px;
+	color: #b32d2e;
+}
+
+#via-panel .via-footer {
+	gap: 8px;
+	border-top: 1px solid var(--via-border);
+	border-radius: 0 0 6px 6px;
+	background: #f6f7f7;
+}
+
+#via-panel .via-code {
+	flex: 1 1 240px;
+	max-width: 340px;
+	min-width: 0;
+	background: #fff;
+	border-color: #c3c4c7;
+	font: 13px/1.5 Consolas, monospace;
+	text-align: left;
+}
+
+.via-status {
+	font-size: 12px;
+	color: var(--via-muted);
+}
+
+@media (max-width: 782px) {
+	#via-panel {
+		--via-control-height: 40px;
+	}
+}
+
+@container (max-width: 560px) {
+	#via-panel .via-code {
+		flex-basis: 100%;
+		max-width: none;
+	}
+
+	#via-panel .via-file {
+		flex-basis: 100%;
+		gap: 8px;
+	}
+
+	.via-fields > :is(label, fieldset) {
+		flex: 1 1 190px;
+	}
+
+	.via-fields :is(select, .via-alignment button) {
+		flex: 1;
+		max-width: none;
+	}
+
+	#via-panel input[inputmode="numeric"] {
+		flex: 1;
+		min-width: 64px;
+		width: 100%;
+	}
+}

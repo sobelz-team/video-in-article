@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Video in Article 1.0.0\n"
+"PO-Revision-Date: 2026-12-20 15:45+0330\n"
+"Last-Translator: Video in Article\n"
+"Language-Team: Persian\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Manage responsive videos below the post editor and place them in your article with shortcodes."
+msgstr "ویدیوها را زیر ویرایشگر نوشته مدیریت کنید و با شورت‌کد در هر بخش از مقاله نمایش دهید."
+
+msgid "Article videos"
+msgstr "ویدیوهای مقاله"
+
+msgid "Choose videos"
+msgstr "انتخاب ویدیوها"
+
+msgid "Add to article videos"
+msgstr "افزودن به ویدیوهای مقاله"
+
+msgid "Replace video"
+msgstr "جایگزینی ویدیو"
+
+msgid "Remove this video from the article? Its shortcode will stop working. The file will stay in the Media Library."
+msgstr "این ویدیو از مقاله حذف شود؟ شورت‌کد آن دیگر ویدیویی نمایش نمی‌دهد. فایل در کتابخانهٔ رسانه باقی می‌ماند."
+
+msgid "Shortcode copied."
+msgstr "شورت‌کد کپی شد."
+
+msgid "Select and copy the shortcode manually."
+msgstr "شورت‌کد را انتخاب و کپی کنید."
+
+msgid "Shortcode inserted."
+msgstr "شورت‌کد در نوشته درج شد."
+
+msgid "Cannot insert here. Copy the shortcode and paste it into the article."
+msgstr "درج در این محل ممکن نیست. شورت‌کد را کپی کنید و در نوشته قرار دهید."
+
+msgid "The browser could not play this file. Check the URL and video format."
+msgstr "مرورگر نمی‌تواند این فایل را پخش کند. نشانی و فرمت ویدیو را بررسی کنید."
+
+msgid "Video unavailable. Replace the file to keep this shortcode."
+msgstr "ویدیو در دسترس نیست. برای حفظ شورت‌کد، فایل را جایگزین کنید."
+
+msgid "Select videos, then place each shortcode anywhere in this post. Save the post to keep your changes."
+msgstr "ویدیو را انتخاب کنید و شورت‌کد آن را در جای دلخواه نوشته بگذارید. برای ثبت تغییرات، نوشته را ذخیره کنید."
+
+msgid "Add video"
+msgstr "افزودن ویدیو"
+
+msgid "Replace"
+msgstr "جایگزینی"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Width"
+msgstr "عرض"
+
+msgid "Width unit"
+msgstr "واحد عرض"
+
+msgid "Percent"
+msgstr "درصد"
+
+msgid "Pixels"
+msgstr "پیکسل"
+
+msgid "Height"
+msgstr "ارتفاع"
+
+msgid "Automatic"
+msgstr "خودکار"
+
+msgid "Custom height"
+msgstr "ارتفاع دلخواه"
+
+msgid "Height (px)"
+msgstr "ارتفاع (پیکسل)"
+
+msgid "Inside the frame"
+msgstr "نمایش داخل قاب"
+
+msgid "Show entire video"
+msgstr "نمایش کامل ویدیو"
+
+msgid "Crop to fill"
+msgstr "پر کردن قاب با برش"
+
+msgid "Alignment"
+msgstr "چیدمان"
+
+msgid "Left"
+msgstr "چپ"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "Right"
+msgstr "راست"
+
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+msgid "Shortcode"
+msgstr "شورت‌کد"
+
+msgid "Copy shortcode"
+msgstr "کپی شورت‌کد"
+
+msgid "Insert into post"
+msgstr "درج در نوشته"
+
+msgid "Video"
+msgstr "ویدیو"
+
+msgid "Open video"
+msgstr "باز کردن ویدیو"
