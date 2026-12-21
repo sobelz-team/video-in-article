@@ -3,12 +3,19 @@ namespace VideoInArticle;
 
 defined( 'ABSPATH' ) || exit;
 
+$is_product = 'product' === $post->post_type;
 wp_nonce_field( 'via_save_' . $post->ID, 'via_nonce', false );
 ?>
 <div id="via-panel" data-items="<?php echo esc_attr( wp_json_encode( $items ) ); ?>">
 	<input type="hidden" name="via_videos" disabled>
 	<div class="via-intro">
-		<p><?php esc_html_e( 'Select videos, then place each shortcode anywhere in this post. Save the post to keep your changes.', 'video-in-article' ); ?></p>
+		<p>
+			<?php
+			echo $is_product
+				? esc_html__( 'Select videos, then place each shortcode in the product description. Save the product to keep your changes.', 'video-in-article' )
+				: esc_html__( 'Select videos, then place each shortcode anywhere in this post. Save the post to keep your changes.', 'video-in-article' );
+			?>
+		</p>
 		<button type="button" class="button button-primary via-add">
 			<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
 			<?php esc_html_e( 'Add video', 'video-in-article' ); ?>
@@ -94,7 +101,11 @@ wp_nonce_field( 'via_save_' . $post->ID, 'via_nonce', false );
 					<?php esc_html_e( 'Copy shortcode', 'video-in-article' ); ?>
 				</button>
 				<button type="button" class="button via-insert">
-					<?php esc_html_e( 'Insert into post', 'video-in-article' ); ?>
+					<?php
+					echo $is_product
+						? esc_html__( 'Insert into product description', 'video-in-article' )
+						: esc_html__( 'Insert into post', 'video-in-article' );
+					?>
 				</button>
 				<span class="via-status" role="status"></span>
 			</div>

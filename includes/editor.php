@@ -3,27 +3,35 @@ namespace VideoInArticle;
 
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'add_meta_boxes_post', __NAMESPACE__ . '\\add_video_panel' );
-add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\\editor_assets' );
-add_action( 'save_post_post', __NAMESPACE__ . '\\save_videos' );
+function register_editor_hooks() {
+	foreach ( POST_TYPES as $post_type ) {
+		add_action( "add_meta_boxes_{$post_type}", __NAMESPACE__ . '\\add_video_panel' );
+		add_action( "save_post_{$post_type}", __NAMESPACE__ . '\\save_videos' );
+	}
+	add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\\editor_assets' );
+}
 
-function add_video_panel() {
+function add_video_panel( $post ) {
 	add_meta_box(
 		'via-videos',
-		__( 'Article videos', 'video-in-article' ),
+		'product' === $post->post_type
+			? __( 'Product videos', 'video-in-article' )
+			: __( 'Article videos', 'video-in-article' ),
 		__NAMESPACE__ . '\\render_panel',
-		'post',
+		$post->post_type,
 		'normal',
 		'high'
 	);
 }
 
 function editor_assets( $page ) {
-	if ( ! in_array( $page, array( 'post.php', 'post-new.php' ), true ) || 'post' !== get_current_screen()->post_type ) {
+	$post_type = get_current_screen()->post_type ?? '';
+	if ( ! in_array( $page, array( 'post.php', 'post-new.php' ), true ) || ! in_array( $post_type, POST_TYPES, true ) ) {
 		return;
 	}
 
-	$base = plugins_url( 'assets/', dirname( __DIR__ ) . '/video-in-article.php' );
+	$is_product = 'product' === $post_type;
+	$base       = plugins_url( 'assets/', dirname( __DIR__ ) . '/video-in-article.php' );
 	wp_enqueue_media( array( 'post' => get_post() ) );
 	wp_enqueue_style( 'via-editor', $base . 'admin.css', array( 'dashicons' ), VERSION );
 	wp_enqueue_script( 'via-editor', $base . 'admin.js', array( 'media-editor' ), VERSION, true );
@@ -32,13 +40,19 @@ function editor_assets( $page ) {
 		'viaEditor',
 		array(
 			'choose'     => __( 'Choose videos', 'video-in-article' ),
-			'add'        => __( 'Add to article videos', 'video-in-article' ),
+			'add'        => $is_product
+				? __( 'Add to product videos', 'video-in-article' )
+				: __( 'Add to article videos', 'video-in-article' ),
 			'replace'    => __( 'Replace video', 'video-in-article' ),
-			'confirm'    => __( 'Remove this video from the article? Its shortcode will stop working. The file will stay in the Media Library.', 'video-in-article' ),
+			'confirm'    => $is_product
+				? __( 'Remove this video from the product? Its shortcode will stop working. The file will stay in the Media Library.', 'video-in-article' )
+				: __( 'Remove this video from the article? Its shortcode will stop working. The file will stay in the Media Library.', 'video-in-article' ),
 			'copied'     => __( 'Shortcode copied.', 'video-in-article' ),
 			'copyManual' => __( 'Select and copy the shortcode manually.', 'video-in-article' ),
 			'inserted'   => __( 'Shortcode inserted.', 'video-in-article' ),
-			'cannotAdd'  => __( 'Cannot insert here. Copy the shortcode and paste it into the article.', 'video-in-article' ),
+			'cannotAdd'  => $is_product
+				? __( 'Cannot insert here. Copy the shortcode and paste it into the product description.', 'video-in-article' )
+				: __( 'Cannot insert here. Copy the shortcode and paste it into the article.', 'video-in-article' ),
 			'noPreview'  => __( 'The browser could not play this file. Check the URL and video format.', 'video-in-article' ),
 			'missing'    => __( 'Video unavailable. Replace the file to keep this shortcode.', 'video-in-article' ),
 		)
@@ -78,7 +92,7 @@ function save_videos( $post_id ) {
 		return;
 	}
 
-	// A single JSON field avoids PHP's form field limit on longer articles.
+	// A single JSON field avoids PHP's form field limit on longer video lists.
 	$input = json_decode( wp_unslash( $_POST['via_videos'] ), true );
 	if ( ! is_array( $input ) ) {
 		return;

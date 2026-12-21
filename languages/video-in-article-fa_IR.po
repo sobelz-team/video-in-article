@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Video in Article 1.0.0\n"
-"PO-Revision-Date: 2026-12-20 15:45+0330\n"
+"Project-Id-Version: Video in Article 1.1.0\n"
+"PO-Revision-Date: 2026-12-21 07:51+0330\n"
 "Last-Translator: Video in Article\n"
 "Language-Team: Persian\n"
 "Language: fa_IR\n"
@@ -10,11 +10,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "Manage responsive videos below the post editor and place them in your article with shortcodes."
-msgstr "ویدیوها را زیر ویرایشگر نوشته مدیریت کنید و با شورت‌کد در هر بخش از مقاله نمایش دهید."
+msgid "Add responsive videos to posts and WooCommerce product descriptions with shortcodes."
+msgstr "با شورت‌کد به نوشته‌ها و توضیحات محصولات ووکامرس ویدیوی واکنش‌گرا اضافه کنید."
 
 msgid "Article videos"
 msgstr "ویدیوهای مقاله"
+
+msgid "Product videos"
+msgstr "ویدیوهای محصول"
 
 msgid "Choose videos"
 msgstr "انتخاب ویدیوها"
@@ -22,11 +25,17 @@ msgstr "انتخاب ویدیوها"
 msgid "Add to article videos"
 msgstr "افزودن به ویدیوهای مقاله"
 
+msgid "Add to product videos"
+msgstr "افزودن به ویدیوهای محصول"
+
 msgid "Replace video"
 msgstr "جایگزینی ویدیو"
 
 msgid "Remove this video from the article? Its shortcode will stop working. The file will stay in the Media Library."
 msgstr "این ویدیو از مقاله حذف شود؟ شورت‌کد آن دیگر ویدیویی نمایش نمی‌دهد. فایل در کتابخانهٔ رسانه باقی می‌ماند."
+
+msgid "Remove this video from the product? Its shortcode will stop working. The file will stay in the Media Library."
+msgstr "این ویدیو از محصول حذف شود؟ شورت‌کد آن دیگر ویدیویی نمایش نمی‌دهد. فایل در کتابخانهٔ رسانه باقی می‌ماند."
 
 msgid "Shortcode copied."
 msgstr "شورت‌کد کپی شد."
@@ -35,10 +44,13 @@ msgid "Select and copy the shortcode manually."
 msgstr "شورت‌کد را انتخاب و کپی کنید."
 
 msgid "Shortcode inserted."
-msgstr "شورت‌کد در نوشته درج شد."
+msgstr "شورت‌کد درج شد."
 
 msgid "Cannot insert here. Copy the shortcode and paste it into the article."
 msgstr "درج در این محل ممکن نیست. شورت‌کد را کپی کنید و در نوشته قرار دهید."
+
+msgid "Cannot insert here. Copy the shortcode and paste it into the product description."
+msgstr "درج در این محل ممکن نیست. شورت‌کد را کپی کنید و در توضیحات محصول قرار دهید."
 
 msgid "The browser could not play this file. Check the URL and video format."
 msgstr "مرورگر نمی‌تواند این فایل را پخش کند. نشانی و فرمت ویدیو را بررسی کنید."
@@ -48,6 +60,9 @@ msgstr "ویدیو در دسترس نیست. برای حفظ شورت‌کد، �
 
 msgid "Select videos, then place each shortcode anywhere in this post. Save the post to keep your changes."
 msgstr "ویدیو را انتخاب کنید و شورت‌کد آن را در جای دلخواه نوشته بگذارید. برای ثبت تغییرات، نوشته را ذخیره کنید."
+
+msgid "Select videos, then place each shortcode in the product description. Save the product to keep your changes."
+msgstr "ویدیوها را انتخاب کنید و شورت‌کد هر کدام را در جای دلخواه توضیحات محصول بگذارید. برای ثبت تغییرات، محصول را ذخیره کنید."
 
 msgid "Add video"
 msgstr "افزودن ویدیو"
@@ -114,6 +129,9 @@ msgstr "کپی شورت‌کد"
 
 msgid "Insert into post"
 msgstr "درج در نوشته"
+
+msgid "Insert into product description"
+msgstr "درج در توضیحات محصول"
 
 msgid "Video"
 msgstr "ویدیو"

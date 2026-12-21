@@ -1,5 +1,8 @@
 <?php
-/** Run with wp eval-file tests/wordpress.php --user=<administrator> on a disposable WordPress site. */
+/**
+ * Run with wp eval-file tests/wordpress.php --user=<administrator> on a disposable WordPress site.
+ * Activate WooCommerce to include the product editor and description checks.
+ */
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 	exit;
 }
@@ -9,7 +12,10 @@ if ( ! shortcode_exists( 'via_video' ) || ! current_user_can( 'manage_options' )
 }
 
 // WP-CLI normally skips the post editor.
-require_once dirname( __DIR__ ) . '/includes/editor.php';
+if ( ! is_admin() ) {
+	require_once dirname( __DIR__ ) . '/includes/editor.php';
+	VideoInArticle\register_editor_hooks();
+}
 
 $check = static function ( $result, $message ) {
 	if ( ! $result ) {
@@ -91,6 +97,41 @@ try {
 
 	$submit( array( $key => $video + array( 'mode' => '9/16', 'fit' => 'cover' ) ) );
 	$check( str_contains( do_shortcode( $code ), 'aspect-ratio:9/16;object-fit:cover' ), 'The same shortcode reflects new settings' );
+
+	if ( post_type_exists( 'product' ) ) {
+		$meta = get_registered_meta_keys( 'post', 'product' );
+		$check( isset( $meta['_via_videos'] ) && post_type_supports( 'product', 'revisions' ) === $meta['_via_videos']['revisions_enabled'],
+			'Product video metadata respects product revision support' );
+
+		$product_id = wp_insert_post( array( 'post_type' => 'product', 'post_title' => 'Test product', 'post_status' => 'draft' ), true );
+		$posts[]    = $product_id;
+		$check( ! is_wp_error( $product_id ), 'Created a test product' );
+		$GLOBALS['post'] = get_post( $product_id );
+		do_action( 'add_meta_boxes_product', $GLOBALS['post'] );
+		$check( isset( $GLOBALS['wp_meta_boxes']['product']['normal']['high']['via-videos'] ), 'Product editor includes the video panel' );
+		$check( '' === do_shortcode( $code ), 'Products do not inherit article videos' );
+
+		$_POST['via_nonce']  = wp_create_nonce( 'via_save_' . $product_id );
+		$_POST['via_videos'] = wp_slash( wp_json_encode( array( $key => $video ) ) );
+		wp_update_post( array( 'ID' => $product_id, 'post_content' => $code, 'post_excerpt' => 'Short description' ) );
+		$GLOBALS['post'] = get_post( $product_id );
+		$description     = apply_filters( 'the_content', $GLOBALS['post']->post_content );
+		$check( str_contains( $description, '<video controls playsinline' ) && str_contains( $description, 'width:480px' )
+			&& 'Short description' === $GLOBALS['post']->post_excerpt, 'Product saves and displays the player in the main description' );
+
+		$_POST['via_videos'] = '{}';
+		$_POST['via_nonce']  = wp_create_nonce( 'via_save_' . $post_id );
+		wp_update_post( array( 'ID' => $product_id ) );
+		$check( '' !== do_shortcode( $code ), 'An article nonce cannot clear product videos' );
+		$_POST['via_nonce'] = wp_create_nonce( 'via_save_' . $product_id );
+		wp_update_post( array( 'ID' => $product_id ) );
+		$check( ! metadata_exists( 'post', $product_id, '_via_videos' ) && '' === do_shortcode( $code ), 'Product videos can be removed' );
+		$GLOBALS['post'] = get_post( $post_id );
+		$check( str_contains( do_shortcode( $code ), 'aspect-ratio:9/16;object-fit:cover' ), 'Product changes leave the article intact' );
+	} else {
+		WP_CLI::log( 'SKIP Product tests require the product post type.' );
+	}
+
 	wp_delete_attachment( $files[0], true );
 	$check( '' === do_shortcode( $code ), 'Missing attachments leave no broken player' );
 	$submit( array() );

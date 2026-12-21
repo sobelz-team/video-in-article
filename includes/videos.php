@@ -54,7 +54,8 @@ function normalize_video( array $video ) {
 function render_video( $atts ) {
 	$key     = $atts['id'] ?? '';
 	$post_id = get_the_ID();
-	if ( ! valid_key( $key ) || ! $post_id || 'post' !== get_post_type( $post_id ) || post_password_required( $post_id ) ) {
+	if ( ! valid_key( $key ) || ! $post_id ||
+		! in_array( get_post_type( $post_id ), POST_TYPES, true ) || post_password_required( $post_id ) ) {
 		return '';
 	}
 
